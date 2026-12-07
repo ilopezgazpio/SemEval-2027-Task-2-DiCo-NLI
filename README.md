@@ -38,13 +38,23 @@ Run baselines for any track with:
 - **Track 4 is the hardest for `tfidf_pair_lr`** (`weighted_f1 = 0.5144`, `soft_cons = 0.8045`, `hard_cons = 0.5361`), reflecting the larger, cross-lingual/multi-pair mix (3,960 dev instances vs. 660 in Tracks 1–3).
 
 ## Reproducing main system
-TODO
+
+Train cross-encoder models on Colab via `colab_runner.ipynb` (or locally with CUDA), then ensemble and symmetrize saved probability arrays:
+```powershell
+.\starter_kit\dicoNLI\Scripts\python.exe -m models.symmetrize_and_ensemble `
+  --probs_files <path_to_dev_probs.npy> `
+  --input_csv final_data/dev/dico_nli_dev_track1_reference.csv `
+  --output_csv experiments/ensemble_track1_dev_predictions.csv `
+  --gold_csv final_data/dev/dico_nli_dev_track1_reference.csv
+```
 
 ## Ablations
-TODO
+
+See [analysis/neural_results.md](analysis/neural_results.md) for the full Track 1 ablation table (`tfidf_concat_lr`, `tfidf_pair_lr`, `DeBERTa-v3-base` CE, `DeBERTa-v3-base + Paired KL`, `DeBERTa-v3-large + Paired KL + Symmetrization`) and Track 4 multilingual cross-track results (`mDeBERTa-v3-base` and `XLM-RoBERTa-large`). Neural rows are currently `TODO` pending Colab execution.
 
 ## Error analysis
-TODO
+
+See [analysis/neural_results.md](analysis/neural_results.md) for concrete `dico_phrasis_*` `pair_errors` case studies comparing `tfidf_concat_lr` against `tfidf_pair_lr`.
 
 ## Individual contributions
 TODO

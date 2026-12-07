@@ -1,0 +1,11 @@
+{
+  "model_name": "microsoft/deberta-v3-base",
+  "track": 1,
+  "consistency_lambda": 1.0,
+  "lr": 2e-5,
+  "batch_size": 16,
+  "epochs": 5,
+  "max_len": 128,
+  "seed": 42
+}
+
