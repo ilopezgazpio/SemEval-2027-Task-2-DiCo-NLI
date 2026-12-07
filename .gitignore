@@ -1,6 +1,8 @@
 dicoNLI/
 .venv/
+.agent/
 __pycache__/
+*.pyc
 *.pt
 *.safetensors
 *.bin
