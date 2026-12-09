@@ -1,10 +1,11 @@
-"""Logging utilities for experiment tracking."""
+"""Append-only experiment log utilities."""
 
 import csv
 from pathlib import Path
 from typing import Any, Mapping
 
-EXPERIMENT_LOG_PATH = Path("experiments/experiment_log.csv")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+EXPERIMENT_LOG_PATH = REPO_ROOT / "experiments" / "experiment_log.csv"
 
 EXPERIMENT_LOG_COLUMNS = [
     "timestamp",
@@ -29,16 +30,16 @@ EXPERIMENT_LOG_COLUMNS = [
 
 
 def append_experiment_row(row: Mapping[str, Any]) -> None:
-    """Append a single experiment result row to experiments/experiment_log.csv.
-
-    Writes the CSV header if the file does not exist or is empty.
-    """
+    """Append one row to experiments/experiment_log.csv."""
     EXPERIMENT_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    write_header = not EXPERIMENT_LOG_PATH.exists() or EXPERIMENT_LOG_PATH.stat().st_size == 0
+    write_header = (
+        not EXPERIMENT_LOG_PATH.exists() or EXPERIMENT_LOG_PATH.stat().st_size == 0
+    )
 
-    with EXPERIMENT_LOG_PATH.open("a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=EXPERIMENT_LOG_COLUMNS, extrasaction="ignore")
+    with EXPERIMENT_LOG_PATH.open("a", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=EXPERIMENT_LOG_COLUMNS, extrasaction="ignore"
+        )
         if write_header:
             writer.writeheader()
-        writer.writerow({col: row.get(col, "") for col in EXPERIMENT_LOG_COLUMNS})
-
+        writer.writerow({column: row.get(column, "") for column in EXPERIMENT_LOG_COLUMNS})

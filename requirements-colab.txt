@@ -1,0 +1,7 @@
+# Google Colab dependencies for the DeBERTa notebook.
+# Colab already provides torch, pandas, scikit-learn, matplotlib, and numpy.
+# Do not install requirements.txt in Colab: it pins numpy/scipy and includes
+# local test dependencies that can conflict with the preinstalled runtime.
+transformers==4.48.3
+sentencepiece==0.2.0
+seaborn>=0.13

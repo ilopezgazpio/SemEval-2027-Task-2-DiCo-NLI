@@ -1,14 +1,8 @@
-# Install PyTorch separately with the appropriate CUDA index URL, e.g.:
-# pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
-
-pandas==2.2.2
+# torch is installed separately (CPU or CUDA build), so it is intentionally
+# not listed here. sentencepiece is installed separately for mDeBERTa-v3.
 numpy==1.26.4
+pandas==2.2.2
 scikit-learn==1.5.2
 scipy==1.17.1
 transformers==4.48.3
-datasets
-accelerate
-PyYAML==6.0.4
-tqdm==4.67.1
-pytest
-
+pytest==8.3.4
