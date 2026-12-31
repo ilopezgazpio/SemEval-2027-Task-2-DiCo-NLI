@@ -8,14 +8,23 @@ DiCo-NLI is a multilingual shared task on **directional consistency** in fine-gr
 
 It aims to evaluate whether NLI systems make **consistent direction-sensitive decisions** over paired phrase instances. Following the spirit of [Berglund et al.'s Reversal Curse work](https://proceedings.iclr.cc/paper_files/paper/2024/hash/5178b2f2d7c44aa390c0777dc77b3f0c-Abstract-Conference.html), the task treats reversal as a controlled stress test for semantic generalization: a system should not only identify the correct relation for an ordered phrase pair, but also produce the compatible relation when the same pair is presented in the opposite direction. The task is inspired by reversal-based evaluation, but it is not a direct test of Berglund-style parametric factual reversal.
 
-**If you use our data, starter kit, or evaluation scripts please cite:**
+**If you use our data, starter kit, or evaluation scripts please cite** the pilot study below. The task overview paper will be added here once it is published.
 
 ```bibtex
-TODO: add official task citation once available.
+@inproceedings{apaolaza2026assessing,
+  title     = {Assessing Logical Coherence of {LLM}s via Fine-Grained {NLI}},
+  author    = {Apaolaza Larraya, Jon Felix and Altuna, Begoña and Soroa, Aitor and Lopez-Gazpio, Inigo},
+  booktitle = {Proceedings of the Fifteenth Language Resources and Evaluation Conference (LREC 2026)},
+  pages     = {5431--5444},
+  year      = {2026},
+  address   = {Palma, Mallorca, Spain},
+  publisher = {European Language Resources Association},
+  doi       = {10.63317/4prei82n6ev9}
+}
 ```
 
-- **Competition website:** [CodaBench development phase](https://www.codabench.org/competitions/18038/).
-- **Questions or issues:** open a [GitHub issue](../../issues) or email `inigo.lopez@ehu.eus`.
+- **Competition website:** [CodaBench competition](https://www.codabench.org/competitions/18038/).
+- **Questions or issues:** open a [GitHub issue](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI/issues) or email `inigo.lopez@ehu.eus`.
 - **Trial data:** [`trial_data/`](trial_data/).
 - **Training/development data:** [`final_data/`](final_data/).
 - **Evaluation scripts:** [`evaluation_functions/`](evaluation_functions/).
@@ -46,7 +55,7 @@ DiCo-NLI focuses on the reversible subset of PhrasIS:
 | `FORWARD_ENTAILMENT` | `BACKWARD_ENTAILMENT` |
 | `BACKWARD_ENTAILMENT` | `FORWARD_ENTAILMENT` |
 
-The official data will also include negative/noise samples from PhrasIS. Any original PhrasIS label outside the reversible set above will be mapped to a single `NEGATIVE_OTHER` label. These items make the classification problem less dependent on a closed reversible-label subset and help test whether systems can separate directional entailment from weaker or unrelated semantic relations.
+The data also include negative/noise samples from PhrasIS. Any original PhrasIS label outside the reversible set above is mapped to a single `NEGATIVE_OTHER` label. These items make the classification problem less dependent on a closed reversible-label subset and help test whether systems can separate directional entailment from weaker or unrelated semantic relations.
 
 Example:
 
@@ -91,11 +100,11 @@ the same contents as the corresponding folders. Participants may use either the
 folders directly or unpack the zip files.
 
 When browsing the task website, use the GitHub repository view to access the
-released files directly: [final_data on GitHub](https://github.com/ilopezgazpio/SemEval-2027-Task-X-DiCo-NLI/tree/main/final_data).
+released files directly: [final_data on GitHub](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI/tree/main/final_data).
 Convenience downloads are also available as
-[train zip](https://github.com/ilopezgazpio/SemEval-2027-Task-X-DiCo-NLI/raw/main/final_data/final_data_train.zip)
+[train zip](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI/raw/main/final_data/final_data_train.zip)
 and
-[dev zip](https://github.com/ilopezgazpio/SemEval-2027-Task-X-DiCo-NLI/raw/main/final_data/final_data_dev.zip).
+[dev zip](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI/raw/main/final_data/final_data_dev.zip).
 
 Each public train/dev split contains three files per track:
 
@@ -110,12 +119,14 @@ training, development, and local experiments. The `submission_template.csv`
 files show the required prediction format: `instance_id,label`. The
 `reference.csv` files are the gold reference files for the official scorer; they
 include `reverse_pair_id`, which is required to compute `SoftCons` and
-`HardCons`.
+`HardCons`. The `pair_id` and `reverse_pair_id` fields exist for scoring; they
+are not system inputs (see rule 1 in
+[Competition Rules and Terms](#competition-rules-and-terms)).
 
 The official test data and test gold labels are not included in this release.
-They will be distributed through the official evaluation process. Test gold
-labels will remain hidden during the competition and released only after the
-evaluation phase.
+The unlabeled test files will be published in this repository when the
+evaluation opens on 25 January 2027. Test gold labels will remain hidden during
+the competition and released only after the evaluation phase.
 
 The test files will differ from the train/dev files in three ways:
 
@@ -139,13 +150,13 @@ Current label counts are:
 | Dev | 1/2/3 | 190 | 174 | 190 | 106 | 660 |
 | Dev | 4 | 1140 | 1044 | 1140 | 636 | 3960 |
 
-The official split will be grouped by underlying source phrase pair. For every source pair `(A, B)`, all derived instances will be assigned to the same split: the original ordered item `(A, B)`, the reversed item `(B, A)`, Spanish and Basque translations, and mixed-language variants. This prevents leakage where one direction, language, or variant of a source pair appears in training while another appears in the official evaluation split.
+The official splits are grouped by underlying source phrase pair. For every source pair `(A, B)`, all derived instances are assigned to the same split: the original ordered item `(A, B)`, the reversed item `(B, A)`, Spanish and Basque translations, and mixed-language variants. This prevents leakage where one direction, language, or variant of a source pair appears in training while another appears in the official evaluation split.
 
 The final evaluation labels will be hidden during the competition and released only after the evaluation phase. We will also document provenance and audit exact or near-exact overlap with examples that appear in papers or public documentation. This does not make the benchmark contamination-free, but it makes the construction protocol explicit and reduces avoidable leakage.
 
 # Tracks
 
-DiCo-NLI will include four tracks.
+DiCo-NLI has four tracks.
 
 | Track | Name | Description |
 |-------|------|-------------|
@@ -158,8 +169,6 @@ The English, Spanish, and Basque tracks are independent monolingual tracks. Cros
 
 The Spanish and Basque data will be produced from the English source items through translation plus bilingual expert verification. Candidate translations will be generated with multiple translation systems, including neural machine translation systems and selected translation-capable LLMs when licensing, cost, and reproducibility constraints permit. Automatic audits will flag exact source/target collapse, duplicated translated pairs, and relation-risk cases before human validation. Verification will check not only translation fidelity, but also whether the directional entailment relation is preserved after translation. Items whose relation is unstable after translation, or whose available translations collapse into trivial same-text pairs, will be corrected or removed from the official split. This filtering also helps make the final benchmark more challenging by removing pairs that become too easy after translation.
 
-For each target language, two bilingual annotators will independently validate a pilot audit of 100 source pairs. The audit will check phrase-level translation adequacy, preservation of the expected NLI label, and preservation of the reversed label after swapping premise and hypothesis. We will report raw agreement, Cohen's kappa, adjudication counts, and translation-induced label-flip rates. For the full release, each translated item will be reviewed by one bilingual annotator, with second-annotator adjudication for low-confidence, ambiguous, or relation-changing cases.
-
 # Evaluation
 
 Systems must predict one label for every ordered phrase pair:
@@ -171,7 +180,7 @@ BACKWARD_ENTAILMENT
 NEGATIVE_OTHER
 ```
 
-The official scorer will report three main evaluation scores:
+The official scorer reports three main evaluation scores:
 
 | Metric | What it measures |
 |--------|------------------|
@@ -179,7 +188,7 @@ The official scorer will report three main evaluation scores:
 | `SoftCons` | Directional self-consistency under the reversal operator, independent of gold correctness. |
 | `HardCons` | Paired directional correctness under reversal: both directions must be predicted correctly. Because the reversed gold label is deterministic, this is a strict paired-accuracy measure over reversible pairs. |
 
-`NEGATIVE_OTHER` items will be included in the standard label-prediction evaluation. They will not be included in `SoftCons` or `HardCons`, which are defined only over reversible pairs with `EQUIVALENCE`, `FORWARD_ENTAILMENT`, and `BACKWARD_ENTAILMENT` labels.
+`NEGATIVE_OTHER` items are included in the standard label-prediction evaluation. They are not included in `SoftCons` or `HardCons`, which are defined only over reversible pairs with `EQUIVALENCE`, `FORWARD_ENTAILMENT`, and `BACKWARD_ENTAILMENT` labels.
 
 ## Consistency Metrics
 
@@ -213,7 +222,7 @@ For example:
 
 This pair receives `HardCons = 1`. If either direction is wrong, or if the two predictions are directionally incompatible, it receives `HardCons = 0`.
 
-The official result for each track will be reported as a three-score profile: `Weighted F1`, `SoftCons`, and `HardCons`. We will not treat one of these as the sole main metric; the task analysis will interpret systems by their joint accuracy, directional self-consistency, and paired-correctness behavior. Any CodaBench display ordering or additional summary field will be preannounced and will not replace the three official scores.
+The official result for each track will be reported as a three-score profile: `Weighted F1`, `SoftCons`, and `HardCons`. We will not treat one of these as the sole main metric; the task analysis will interpret systems by their joint accuracy, directional self-consistency, and paired-correctness behavior. The CodaBench table is ordered by the four-track average of Weighted F1 (the `ALL-4 F1` column). This ordering is a display choice and does not replace the three official scores.
 
 In addition to per-track scores, the task overview will report two secondary aggregate profiles: a monolingual macro-average over English, Spanish, and Basque, and an all-track macro-average over English, Spanish, Basque, and Mixed multilingual. Each aggregate will average the three official scores separately with equal weight per selected track. These aggregates are summaries for analysis and do not replace the per-track official results.
 
@@ -264,29 +273,30 @@ Family-level means show the same pattern:
 
 # Important Dates and Task Phases
 
-These dates follow the SemEval-2027 preliminary timetable.
+These dates follow the [SemEval-2027 timetable](https://semeval.github.io/SemEval2027/).
 
 | Task | Date |
 |------|------|
 | ~~Sample data ready~~ | ~~15 July 2026~~ |
-| Final task acceptance notification | 8 September 2026 |
-| Final/training data ready | 8 September 2026 |
+| ~~Final task acceptance notification~~ | ~~8 September 2026~~ |
+| ~~Final/training data ready~~ | ~~8 September 2026~~ |
+| Development phase ends | 24 January 2027 (23:59 UTC) |
 | Evaluation start | 25 January 2027 (00:00 UTC) |
 | Evaluation end | 31 January 2027 (23:59 UTC) |
-| Paper submission due | February 2027 |
-| Notification to authors | March 2027 |
-| Camera ready due | April 2027 |
-| SemEval workshop | Summer 2027, co-located with a major NLP conference |
+| Paper submission due | February 2027 (tentative) |
+| Notification to authors | March 2027 (tentative) |
+| Camera ready due | April 2027 (tentative) |
+| SemEval workshop | Summer 2027, co-located with ACL 2027 in Kyoto, Japan |
 
 # How to Participate
 
-1. Register on the [CodaBench development phase](https://www.codabench.org/competitions/18038/) to test the submission format before the official evaluation phase.
+1. Register on the [CodaBench competition](https://www.codabench.org/competitions/18038/). The development phase is open, so you can test the submission format before the official evaluation phase.
 2. Choose one or more tracks: English, Spanish, Basque, or Mixed multilingual.
-3. Download the trial/final data from this repository once released.
+3. Download the trial and training/development data from this repository. The unlabeled test files will be added when the evaluation opens.
 4. Build a system that outputs one label per ordered phrase pair.
 5. Validate your submission format with the official scorer/validator in [`evaluation_functions/`](evaluation_functions/).
 6. Submit predictions, together with a short `description.txt`, through CodaBench during the evaluation window (25–31 January 2027).
-7. Submit a system description paper if you want your run to appear in the official SemEval ranking.
+7. Submit a system description paper if you want your run to appear in the official SemEval results.
 
 The public repository already includes a lightweight starter kit:
 
@@ -405,7 +415,7 @@ No. Teams may participate in one or more tracks.
 <details markdown="1">
   <summary>Can I use LLMs?</summary>
 
-Yes. Open-weight, API-based, fine-tuned, prompted, and hybrid systems are allowed unless the final task rules introduce a specific restriction. The system description paper must document the setup.
+Yes. Open-weight, API-based, fine-tuned, prompted, and hybrid systems are allowed. The setup must be documented in `description.txt` and in the system description paper. As for any system, each prediction must depend only on the two phrases of that instance (rule 1).
 </details>
 
 <details markdown="1">
@@ -416,6 +426,12 @@ No. DiCo-NLI is derived from PhrasIS, so the original PhrasIS data contains the 
 To minimize this risk, access to the PhrasIS data in the related GitHub repositories has been temporarily removed since the acceptance of the task. Please use the training and development data released in [`final_data/`](final_data/) instead. These splits are grouped by source phrase pair, so they contain no direction, language, or variant of an evaluation pair.
 
 Teams that already hold a copy of PhrasIS or of related public datasets must not use it for system development, and must report any exposure to such data in their system description paper.
+</details>
+
+<details markdown="1">
+  <summary>Can my system look at both directions of a pair to keep its predictions consistent?</summary>
+
+Not at prediction time. Each instance must be predicted from its two phrases alone (rule 1 in [Competition Rules and Terms](#competition-rules-and-terms)). A system must not look up the reversed counterpart of an instance, find it by matching texts, or copy or mirror one prediction onto the other. Using both directions during training is allowed, for example as data augmentation or with a consistency objective.
 </details>
 
 <details markdown="1">
@@ -444,7 +460,7 @@ Yes. Final gold labels are expected to be released after the official evaluation
 - Training/development data: [`final_data/`](final_data/)
 - Evaluation scripts: [`evaluation_functions/`](evaluation_functions/)
 - Starter kit: [`starter_kit/`](starter_kit/)
-- Assessing Logical Consistency in Fine-Grained NLI, LREC 2026 pilot paper: https://lrec.elra.info/lrec2026-main-423
+- Assessing Logical Coherence of LLMs via Fine-Grained NLI, LREC 2026 pilot paper: https://lrec.elra.info/lrec2026-main-423
 - PhrasIS: Phrase Inference and Similarity benchmark: https://doi.org/10.1093/jigpal/jzae037
 - The Reversal Curse: LLMs trained on "A is B" fail to learn "B is A": https://proceedings.iclr.cc/paper_files/paper/2024/hash/5178b2f2d7c44aa390c0777dc77b3f0c-Abstract-Conference.html
 
