@@ -390,25 +390,25 @@ The dataset is provided for scientific research and shared-task evaluation. The 
 
 # FAQs
 
-<details>
+<details markdown="1">
   <summary>Is DiCo-NLI the same as the original Reversal Curse benchmark?</summary>
 
 No. The original Reversal Curse work tests parametric knowledge reversal: a model trained on `A is B` may fail to retrieve `B is A`. DiCo-NLI is inspired by that problem, but evaluates directional consistency in an NLI setting where both phrases are provided to the system.
 </details>
 
-<details>
+<details markdown="1">
   <summary>Do I need to participate in all tracks?</summary>
 
 No. Teams may participate in one or more tracks.
 </details>
 
-<details>
+<details markdown="1">
   <summary>Can I use LLMs?</summary>
 
 Yes. Open-weight, API-based, fine-tuned, prompted, and hybrid systems are allowed unless the final task rules introduce a specific restriction. The system description paper must document the setup.
 </details>
 
-<details>
+<details markdown="1">
   <summary>Can I train on PhrasIS?</summary>
 
 No. DiCo-NLI is derived from PhrasIS, so the original PhrasIS data contains the source phrase pairs behind the official evaluation split together with their labels. Training on it would contaminate the evaluation: a system could score well by having seen the test pairs rather than by generalizing to held-out ones.
@@ -418,19 +418,19 @@ To minimize this risk, access to the PhrasIS data in the related GitHub reposito
 Teams that already hold a copy of PhrasIS or of related public datasets must not use it for system development, and must report any exposure to such data in their system description paper.
 </details>
 
-<details>
+<details markdown="1">
   <summary>Is this a compositionality benchmark?</summary>
 
 Only in a specific phrase-level sense. DiCo-NLI evaluates inference over composed phrase meanings inherited from the iSTS/PhrasIS chunk-alignment framework. It is not a controlled benchmark of arbitrary compositional generalization over generated syntactic templates.
 </details>
 
-<details>
+<details markdown="1">
   <summary>How will the multilingual data be validated?</summary>
 
 Spanish and Basque items will be checked by bilingual annotators. The validation will include a relation-preservation audit: translated pairs must preserve the intended reversible label relation, not only literal translation quality.
 </details>
 
-<details>
+<details markdown="1">
   <summary>Will final gold labels be released?</summary>
 
 Yes. Final gold labels are expected to be released after the official evaluation phase.
