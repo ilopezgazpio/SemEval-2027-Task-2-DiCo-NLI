@@ -30,6 +30,8 @@ TODO: add official task citation once available.
 - **2026-09-08:** Training and development data ready.
 - **2026-09-08:** Task accepted for SemEval 2027.
 - **2026-09-08:** CodaBench development phase opened for experimental submissions and format testing.
+- **2026-12-31:** Final evaluation moved to 25–31 January 2027 (UTC); the development phase stays open until 24 January. The rules for the final phase are in [Competition Rules and Terms](#competition-rules-and-terms).
+
 # Task Description
 
 Standard NLI benchmarks usually evaluate whether a model predicts the correct label for a single ordered pair. DiCo-NLI adds a paired requirement: if a model predicts a relation for `(premise, hypothesis)`, its prediction for `(hypothesis, premise)` should be compatible with the logical reversal of that relation.
@@ -114,6 +116,12 @@ The official test data and test gold labels are not included in this release.
 They will be distributed through the official evaluation process. Test gold
 labels will remain hidden during the competition and released only after the
 evaluation phase.
+
+The test files will differ from the train/dev files in three ways:
+
+- **Opaque identifiers.** Test identifiers carry no information and are unrelated from one track to another.
+- **No pairing column.** Test files contain `instance_id`, `text1_lang`, `text2_lang`, `text1` and `text2` only. There is no `pair_id`.
+- **Some instances are not scored.** They are not marked. Systems must predict every instance in the file: a submission that leaves any instance out is rejected.
 
 Current public train/dev instance counts are:
 
@@ -263,9 +271,8 @@ These dates follow the SemEval-2027 preliminary timetable.
 | ~~Sample data ready~~ | ~~15 July 2026~~ |
 | Final task acceptance notification | 8 September 2026 |
 | Final/training data ready | 8 September 2026 |
-| Evaluation data ready | 1 December 2026, internal deadline, not public release |
-| Evaluation start | 10 January 2027 |
-| Evaluation end | By 31 January 2027 |
+| Evaluation start | 25 January 2027 (00:00 UTC) |
+| Evaluation end | 31 January 2027 (23:59 UTC) |
 | Paper submission due | February 2027 |
 | Notification to authors | March 2027 |
 | Camera ready due | April 2027 |
@@ -278,7 +285,7 @@ These dates follow the SemEval-2027 preliminary timetable.
 3. Download the trial/final data from this repository once released.
 4. Build a system that outputs one label per ordered phrase pair.
 5. Validate your submission format with the official scorer/validator in [`evaluation_functions/`](evaluation_functions/).
-6. Submit predictions through CodaBench during the evaluation window.
+6. Submit predictions, together with a short `description.txt`, through CodaBench during the evaluation window (25–31 January 2027).
 7. Submit a system description paper if you want your run to appear in the official SemEval ranking.
 
 The public repository already includes a lightweight starter kit:
@@ -308,52 +315,77 @@ These neural commands are smoke tests only. They reuse trial data for technical 
 
 # Competition Rules and Terms
 
-<details>
-  <summary>1. Official ranking</summary>
+By registering for and submitting to the DiCo-NLI competition, participants agree to the following rules. The same rules appear on the Terms page of the CodaBench competition.
 
-To be included in the official ranking, teams must submit a system description paper according to SemEval instructions. The official result will be based on the final selected submission for each track and will report the three main scores: `Weighted F1`, `SoftCons`, and `HardCons`. The task overview may also report monolingual and all-track macro-average profiles over these same three scores as secondary summaries.
+<details markdown="1">
+  <summary>1. Systems must not depend on how the evaluation is built</summary>
+
+DiCo-NLI measures whether a system labels a phrase pair correctly and consistently when the pair is reversed. This is only meaningful if the system does not know how it is being evaluated. A prediction for an instance must therefore depend on that instance alone: its two phrases and their languages.
+
+Systems must not use:
+
+- instance or pair identifiers, row order, or any other property of the files;
+- the link between an instance and its reversed counterpart, whether taken from the files or recovered by matching texts;
+- predictions or texts from one track to label another track;
+- manual inspection or manual labelling of the test data.
+
+Consistency must come from the model, not from a step that copies or mirrors one prediction onto another. The development files include `pair_id` and labels so that participants can compute the metrics locally; they are not system inputs.
 </details>
 
-<details>
-  <summary>2. Submission limits</summary>
+<details markdown="1">
+  <summary>2. Data and external resources</summary>
 
-Submission limits for the current development phase and the future official evaluation phase will be configured on CodaBench and announced before each phase.
+- **Allowed:** external models, data and other resources, including open-weight, API-based, fine-tuned and prompted systems, provided they are documented.
+- **Not allowed:** PhrasIS and any other copy of the source data from which DiCo-NLI is derived. Teams that already hold such data must not use it for system development and must report the exposure in their paper.
+- **Test labels** are hidden and must not be used in any form. They will be released after the evaluation phase.
 </details>
 
-<details>
-  <summary>3. Data use</summary>
+<details markdown="1">
+  <summary>3. System description</summary>
 
-Participants may use external resources unless explicitly restricted in the final rules. All external data, models, prompts, retrieval sources, and training data must be documented in the system description paper.
+Every submission to the Final evaluation phase must include a plain-text file named `description.txt` at the root of the ZIP, next to the prediction files. A few lines are enough:
+
+- team name and a contact email;
+- type of system (fine-tuned model, prompted LLM, API model, ensemble, other);
+- models, external data and other resources used;
+- whether each instance is predicted independently of the others.
+
+The organizers use it to categorize systems, and may discard any run submitted without a description. In the Development phase the description is not needed, and the ZIP must contain only prediction files.
 </details>
 
-<details>
-  <summary>4. Test data and gold labels</summary>
+<details markdown="1">
+  <summary>4. Verification and code sharing</summary>
 
-Hidden evaluation labels must not be used during system development. Final gold labels will be released after the evaluation phase, together with the official scorer and data documentation.
+The organizers may ask teams with top-performing systems to share their code and models, so that the predictions can be reproduced. Runs that cannot be reproduced, or that do not follow rule 1, may be excluded from the official results.
 </details>
 
-<details>
-  <summary>5. Public release of scores</summary>
+<details markdown="1">
+  <summary>5. Submissions</summary>
 
-By submitting to the official competition, teams consent to the release of their scores on the competition platform, in the task overview paper, and in SemEval workshop materials.
+- **Official run.** Each team selects one CodaBench submission as its official run. It may contain one or more tracks.
+- **Limits.** Final evaluation phase: one submission per day and three in total, per team. One CodaBench account per team; runs sent from several accounts of the same team are counted together and may be discarded. Failed submissions do not count.
+- **Invalid submissions.** The organizers may withhold scores for incomplete, malformed, deceptive, duplicate or rule-violating submissions.
 </details>
 
-<details>
-  <summary>6. Model and system reporting</summary>
+<details markdown="1">
+  <summary>6. Official results</summary>
 
-Teams must report whether their system uses open-weight models, commercial/API-based models, private/closed models, retrieval, external training data, prompt engineering, fine-tuning, or ensembling. This metadata is mandatory for task analysis but will not define separate official leaderboards by default.
+- **System paper.** To appear in the official results, a team must submit a system description paper following the SemEval-2027 rules and deadlines published on the [SemEval-2027 website](https://semeval.github.io/SemEval2027/).
+- **Per-track tables.** The official results report `Weighted F1`, `SoftCons` and `HardCons` for every track a team entered. Entering only some tracks does not lower a team's standing in the tracks it entered.
+- **Aggregates are secondary.** The four-track averages are computed only for submissions with all four tracks, and do not replace the per-track results.
+- **The CodaBench leaderboard is a live display**, not the official result table.
 </details>
 
-<details>
-  <summary>7. Invalid submissions</summary>
+<details markdown="1">
+  <summary>7. Release of scores</summary>
 
-Organizers may withhold scores for incomplete, malformed, deceptive, duplicate, or rule-violating submissions.
+By submitting to the Final evaluation phase, teams consent to the release of their scores on the competition platform, in the task overview paper, and in SemEval workshop materials.
 </details>
 
-<details>
+<details markdown="1">
   <summary>8. Dataset disclaimer</summary>
 
-The dataset is provided for scientific research and shared-task evaluation. Organizers and affiliated institutions provide no warranty on dataset completeness or error-free annotation.
+The dataset is provided for scientific research and shared-task evaluation. The organizers and affiliated institutions provide no warranty concerning dataset completeness or error-free annotation.
 </details>
 
 # FAQs
